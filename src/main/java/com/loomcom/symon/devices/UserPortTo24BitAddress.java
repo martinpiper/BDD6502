@@ -111,7 +111,8 @@ public class UserPortTo24BitAddress extends Device {
     boolean enableAPU = false;
     DisplayBombJack displayBombJack = null;
     APUData apuData = null;
-    final int kCyclesPerInstruction = 7;
+//    final int kCyclesPerInstruction = 7;    // V9.4 APU and V14.1 APU
+    final int kCyclesPerInstruction = 8;    // V14.2 APU
     int apuInstuctionSchedule = 0;
     boolean apuIntercepting = false;
     int apuPreviousGotByte = 0;
