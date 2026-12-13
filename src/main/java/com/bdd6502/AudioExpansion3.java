@@ -15,7 +15,7 @@ public class AudioExpansion3 extends MemoryBus implements Runnable {
     int addressRegisters = 0x8000, addressExRegisters = 0x01;
     int addressExSampleBank = 0x06;
 
-    public static final int sampleRate = 74626 / 2;// Divided by 2 from real hardware 74626 Hz to reduce CPU, note the counterShift and counterShiftValue test differs to the hardware to compensate
+    public int sampleRate = 74626 / 2;// Divided by 2 from real hardware 74626 Hz to reduce CPU, note the counterShift and counterShiftValue test differs to the hardware to compensate
     static final int samplesToMix = 8;
     public static final int counterShift = 15;
     public static final int counterShiftValue = 1<<counterShift;
@@ -37,9 +37,9 @@ public class AudioExpansion3 extends MemoryBus implements Runnable {
 
     OutputStream outSamples;
 
-    public static int calculateRateFromFrequency(int frequency) {
-        return (AudioExpansion3.counterShiftValue * frequency) / AudioExpansion3.sampleRate;
-    }
+//    public static int calculateRateFromFrequency(int frequency) {
+//        return (AudioExpansion3.counterShiftValue * frequency) / AudioExpansion3.sampleRate;
+//    }
 
     public AudioExpansion3() {
     }

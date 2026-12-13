@@ -22,6 +22,7 @@ kBus24Bit_SpritesMaxNum = 32
 kAudio3SampleRate_Full = 0x8000
 kAudio3SampleRate_25000Hz = 0x55C2
 kAudio3SampleRate_12500Hz = 0x2ae1
+kAudio3SampleRate_12500HzV13_3 = 0x323d
 
 *=$200
 !zn
@@ -74,6 +75,10 @@ start
 	+MBus24Bit_Send8BitValue 255
 	+MBus24Bit_SetAddress_A kAudio2_EBBS , kAudio2_LeftChannel + kAudio2Register_Control
 	+MBus24Bit_Send8BitValue 0
+	+MBus24Bit_SetAddress_A kAudio2_EBBS , kAudio2_RightChannel + kAudio2Register_Volume
+	+MBus24Bit_Send8BitValue 255
+	+MBus24Bit_SetAddress_A kAudio2_EBBS , kAudio2_RightChannel + kAudio2Register_Control
+	+MBus24Bit_Send8BitValue 0
 	
 
 ;	+MAudio2_SetSample kAudio2_LeftChannel , 0 , TotalSampleEnd - TotalSampleStart , kAudio3SampleRate_12500Hz
@@ -85,10 +90,14 @@ start
 ;	+MAudio2_SetSample kAudio2_LeftChannel , 0 , $10000 , kAudio3SampleRate_12500Hz
 ;	+MAudio2_SetSample kAudio2_LeftChannel , 0 , $8000 , kAudio3SampleRate_Full / 9	; With 4/5MHz
 ;	+MAudio2_SetSample kAudio2_LeftChannel , $100002 , $8000 , kAudio3SampleRate_Full
-	+MAudio2_SetSample kAudio2_LeftChannel , 0 , $8000 , kAudio3SampleRate_Full
+;	+MAudio2_SetSample kAudio2_LeftChannel , 0 , $8000 , kAudio3SampleRate_Full
+;	+MAudio2_SetSample kAudio2_RightChannel , 0 , $8000 , kAudio3SampleRate_Full
 ;	+MAudio2_SetSample kAudio2_LeftChannel , 0 , $8000 , kAudio3SampleRate_12500Hz
+	+MAudio2_SetSample kAudio2_RightChannel , 0 , $8000 , kAudio3SampleRate_12500HzV13_3
 
 	+MBus24Bit_SetAddress_A kAudio2_EBBS , kAudio2_LeftChannel + kAudio2Register_Control
+	+MBus24Bit_Send8BitValue kAudio2Register_Control_Enable
+	+MBus24Bit_SetAddress_A kAudio2_EBBS , kAudio2_RightChannel + kAudio2Register_Control
 	+MBus24Bit_Send8BitValue kAudio2Register_Control_Enable
 
 ;	rts
@@ -118,6 +127,10 @@ Audio3Init
 	lda #0
 	ldy #kAudio2Register__size
 	jsr Bus24Bit_WriteAForY
+	+MBus24Bit_SetAddress_A kAudio2_EBBS , kAudio2_RightChannel + kAudio2Register_Bank
+	lda #0
+	ldy #kAudio2Register__size
+	jsr Bus24Bit_WriteAForY
 	rts
 
 
@@ -131,8 +144,8 @@ Audio3Init
 
 TotalSampleStart
 SampleStart
-!bin "c:\temp\t.vcd" , $8000 , $0
-;!bin "c:\work\c64\VideoHardware\assets\Demo14\Audio\aburner_left.vcd" , $8000
+;!bin "c:\temp\t.vcd" , $8000 , $0
+!bin "c:\work\c64\VideoHardware\assets\Demo14\Audio\aburner_left.vcd" , $8000
 ;!for .i , $40 {
 ;!fill $100 , $01
 ;!fill $100 , $11
@@ -151,7 +164,8 @@ Initialise_NoMACROWaitForTheLastScan = 1
 !source "stdlib/Initialise.a"
 
 DoCopy
-	+MBus24Bit_SetAddress_A $06 , $0000
+;	+MBus24Bit_SetAddress_A $06 , $0000
+	+MBus24Bit_SetAddress_A $07 , $0000
 	+MWordValueTo_AX SampleStart
 	ldy #0
 	jsr Bus24Bit_FastCopySmallData

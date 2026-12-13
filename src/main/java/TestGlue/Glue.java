@@ -3230,6 +3230,17 @@ public class Glue {
         devices.add(audio3Expansion2);
     }
 
+    @Given("^a new audio3_13_3 2 expansion with registers at '(.*)' and addressEx '(.*)'$")
+    public void aNewAudio32_13_3ExpansionEx(String addressRegisters, String addressEx) throws IOException, ScriptException {
+        if (audio3Expansion2 != null) {
+            audio3Expansion2.close();
+        }
+        audio3Expansion2 = new AudioExpansion3(valueToInt(addressRegisters), valueToInt(addressEx), 1);
+        audio3Expansion2.sampleRate = 63694/2;
+        audio3Expansion2.start();
+        devices.add(audio3Expansion2);
+    }
+
     @Given("^audio mix (.*)$")
     public void audioMix(int mix) throws IOException {
         audioExpansion.setMix(mix);
